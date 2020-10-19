@@ -11,3 +11,4 @@ Interessante datasets:
 * Open Data Parkeren: SPECIFICATIES PARKEERGEBIED (capacity is interessant)
 * Open Data Parkeren: GEBRUIKSDOEL (interessante Usage ID's)
 * Open Data Parkeren: PARKING TOEGANG (openingstijden parkeergelegenheden)
+* Open Data Parkeren: SPECIFICATIES PARKEERGEBIED (max vehicle height)
