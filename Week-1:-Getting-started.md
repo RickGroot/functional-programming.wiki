@@ -12,3 +12,9 @@ Interessante datasets:
 * Open Data Parkeren: GEBRUIKSDOEL (interessante Usage ID's)
 * Open Data Parkeren: PARKING TOEGANG (openingstijden parkeergelegenheden)
 * Open Data Parkeren: SPECIFICATIES PARKEERGEBIED (max vehicle height)
+
+# Github and code start
+Aan het begin van dit project heb ik mijn github repo gelinkt aan mijn eigen laptop, zodat ik bestanden kan editen en gebruik kan maken van git. Daarna heb ik NPM geïnstalleerd in die map zodat ik packages kan installeren en gebruiken. Vervolgens ben ik verder gegaan met onderzoek naar de API van de datasets
+
+## Getting the data
+Om de juiste data te krijgen moet ik gebruik maken van een API. Deze documentatie gebruikt jQuery, dus dat ben ik eerst gaan installeren.
