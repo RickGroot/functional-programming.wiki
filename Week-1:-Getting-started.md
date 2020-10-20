@@ -16,5 +16,19 @@ Interessante datasets:
 # Github and code start
 Aan het begin van dit project heb ik mijn github repo gelinkt aan mijn eigen laptop, zodat ik bestanden kan editen en gebruik kan maken van git. Daarna heb ik NPM geïnstalleerd in die map zodat ik packages kan installeren en gebruiken. Vervolgens ben ik verder gegaan met onderzoek naar de API van de datasets
 
+## Cleaning JSON file
+Uit de dataset van datavisualisatie ben ik een aantal dingen gaan filteren. Zo het ik verschillende objecten kunnen filteren die bijvoorbeeld geen rijbewijs hebben. Om dit te doen moest ik eerst het JSON bestand importen naar mijn js bestand. Daarna kon ik door middel van parsen de dataset filteren. Onderstaande code is een voorbeeld hiervan:
+```javascript
+const schoenen = JSON.parse(json).filter(function (entry) {     //filters people with 4 pairs of shoes and no drivers licence
+    if (entry.hoeveelPaarSchoenen.startsWith('4') && entry.rijbewijs.endsWith('ee')) {
+        return entry;
+    }})    
+  
+console.log('er hebben ' + rijbewijs.length + ' mensen geen rijbewijs');    //puts results in the console
+console.log('en ' + schoenen.length + ' van die mensen hebben 4 schoenen'); //puts results in the console
+//er hebben 36 mensen geen rijbewijs
+//en 2 van die mensen hebben 4 schoenen
+```
+
 ## Getting the data
-Om de juiste data te krijgen moet ik gebruik maken van een API. Deze documentatie gebruikt jQuery, dus dat ben ik eerst gaan installeren.
+Om de juiste data te krijgen moet ik gebruik maken van een API. Deze documentatie gebruikt jQuery, dus dat ben ik eerst gaan installeren via een NPM package.
