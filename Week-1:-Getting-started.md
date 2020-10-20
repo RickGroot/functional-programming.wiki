@@ -31,4 +31,4 @@ console.log('en ' + schoenen.length + ' van die mensen hebben 4 schoenen'); //pu
 ```
 
 ## Getting the data
-Om de juiste data te krijgen moet ik gebruik maken van een API. Deze documentatie gebruikt jQuery, dus dat ben ik eerst gaan installeren via een NPM package.
+Om de juiste data te krijgen moet ik gebruik maken van een API. Deze documentatie gebruikt jQuery, dus dat ben ik eerst gaan installeren via een NPM package. Doordat er jQuery wordt gebruikt is het niet makkelijk om ook node.js te gebruiken, daarom heb ik besloten om geen node te gebruiken. Om de data goed te koppelen had ik best wat tijd nodig, omdat jQuery aan het begin heel wat errors gaf. Dit heb ik opgelost en nu word alle data uit de dataset in de console getoond.
