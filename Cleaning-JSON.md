@@ -115,3 +115,138 @@ Nu moet ik nog een aantal dingen voor elkaar krijgen. Ik heb deze onderwerpen vo
 * return de data naar variabele allHobbies
 * stop alle aparte hobbies in 1 array
 * haal spaties weg voor en na verschillende hobbies
+
+# Some issues
+## push()
+Om mijn data nu in 1 array te krijgen heb ik de push method als eerst uitgeprobeerd. Dit werkte aardig goed, maar helaas niet perfect. Door deze method werden er arrays in een array gezet, wat niet de bedoeling is. Dit was mijn code:
+```javascript
+function getHobbies(answers) {
+    let arr = []
+
+    answers.forEach(element => {
+        arr.push(element.toLowerCase().replace(/\./gi, ',').split(','));
+    })
+
+    console.log(arr)
+}
+```
+Deze code logt dit:
+```javascript
+[
+  [ 'gamen', ' sporten', ' feesten', 'fotografie', 'plantenzorg' ],
+  [ 'voetbal', ' sporten', ' gamen', ' ' ],
+  [ 'paardrijden', ' tekenen', ' gamen', ' plannen' ],
+  [ 'sporten', ' tekenen', ' zuipen', ' vormgeven' ],
+  [ 'video editen', ' gamen', ' airsoften' ],
+  [ 'talen leren ', ' ' ],
+  [ 'honkbal', " auto's", ' ' ],
+  [ 'gamen' ],
+  [ 'muziek samenstellen' ],
+  [ 'mountain bike', ' hardlopen', ' zwemmen' ],
+  [ 'programmeren', ' fifa', ' bier drinken' ],
+  [ 'gamen', ' voetballen' ],
+  [ 'gamen', 'muziek maken', 'lezen', 'schilderen' ],
+  [ 'tekenen', ' series/ films kijken' ],
+  [ 'programmeren', 'wielrennen', 'ontwerpen', 'crypto traden' ],
+  [ 'voetballen', ' tekenen', '' ],
+  [ 'youtube', ' twitch', ' video editten', ' bullet journalen', '' ],
+  [ 'data vis' ],
+  [ 'films', ' gamen', ' kickboksen' ],
+  [ 'schrijven', ' zingen', ' gamen' ],
+  [ 'tekenen', ' koken', ' gamen', ' longboarden' ],
+  [ 'turnen', ' dansen' ],
+  [ '' ],
+  [ 'gamen', 'lezen', 'wandelen' ],
+  [ 'lezen', ' netflix', ' hertog jan drinken' ],
+  [ 'kitesurfen', ' windsurfen', ' basketbal', ' borrellen', ' gamen' ],
+  [
+    'netflix kijken',
+    ' tennissen',
+    ' varen',
+    ' fotografie',
+    ' suppen',
+    ' lekker eten',
+    ' op vakantie gaan',
+    ' koken',
+    ''
+  ]
+]
+(en nog meer data maar dan wordt de pagina onoverzichtelijk)
+```
+Zoals je hierboven kan zien worden er dus arrays in de array gepusht, maar ik wil dit graag 1 array hebben.
+
+## concat()
+Hierna heb ik de concat method geprobeerd, maar dit werkte nog slechter. Nu werd er een lege array gelogd in de console, en ik weet niet precies waarom. Hier is de code:
+```javascript
+function getHobbies(answers) {
+    let arr = []
+
+    answers.forEach(element => {
+        arr.concat(element.toLowerCase().replace(/\./gi, ',').split(','));
+    })
+
+    console.log(arr)
+}
+
+//Logt: []
+```
+
+# Rethinking
+De push methode werkt tot nu toe het best, dus ik heb besloten om daar wat verder op te bouwen. Nu moet ik er alleen nog voor zorgen dat de values van de array worden gepusht, in plaats vaan de hele array. Dit kan ik doen door nog een forEach() te gebruiken, net als ik eerder heb gedaan in deze functie. Als ik dan vervolgens elk iten in de forEach() push naar een array die een scope hoger zit, zou het moeten lukken. Hier is de code:
+```javascript
+function getHobbies(answers) {
+    let arr = [];                   //creates an array witch wil hold all items
+
+    answers.forEach(element => {    //loops over the big array of answers
+        element                     //selects array that got passed through
+        .toLowerCase()              //puts everything to lowercase
+        .replace(/\./gi, ',')       //replaces all dots with commas
+        .split(',')                 //splits values in arrays where there is a comma
+        .forEach(childElement =>    //runs through every hobby in an answer
+            arr.push(childElement));//pushes each individual hobby to array arr 
+    });
+
+    console.log(arr);       //logs arr to check data
+};
+```
+Dit geeft de volgende data weer in de console:
+```javascript
+[
+  'gamen',               ' sporten',              ' feesten',
+  'fotografie',          'plantenzorg',           'voetbal',
+  ' sporten',            ' gamen',                ' ',
+  'paardrijden',         ' tekenen',              ' gamen',
+  ' plannen',            'sporten',               ' tekenen',
+  ' zuipen',             ' vormgeven',            'video editen',
+  ' gamen',              ' airsoften',            'talen leren ',
+  ' ',                   'honkbal',               " auto's",
+  ' ',                   'gamen',                 'muziek samenstellen',
+  'mountain bike',       ' hardlopen',            ' zwemmen',
+  'programmeren',        ' fifa',                 ' bier drinken',
+  'gamen',               ' voetballen',           'gamen',
+  'muziek maken',        'lezen',                 'schilderen',
+  'tekenen',             ' series/ films kijken', 'programmeren',
+  'wielrennen',          'ontwerpen',             'crypto traden',
+  'voetballen',          ' tekenen',              '',
+  'youtube',             ' twitch',               ' video editten',
+  ' bullet journalen',   '',                      'data vis',
+  'films',               ' gamen',                ' kickboksen',
+  'schrijven',           ' zingen',               ' gamen',
+  'tekenen',             ' koken',                ' gamen',
+  ' longboarden',        'turnen',                ' dansen',
+  '',                    'gamen',                 'lezen',
+  'wandelen',            'lezen',                 ' netflix',
+  ' hertog jan drinken', 'kitesurfen',            ' windsurfen',
+  ' basketbal',          ' borrellen',            ' gamen',
+  'netflix kijken',      ' tennissen',            ' varen',
+  ' fotografie',         ' suppen',               ' lekker eten',
+  ' op vakantie gaan',   ' koken',                '',
+  'muziek luisteren',    'verven',                ' schrijven',
+  ' lezen',              ' gamen',                ' gewichtheffen',
+  ' vechtsport',         'gamen',                 'gloving',
+  'ontwerpen',           ' tekenen',              ' lezen',
+  'gitaar spelen',
+  ... 211 more items
+]
+```
+Alles wat er nu nog te doen staat is de lege velden weghalen, en de velden zonder waarde.
