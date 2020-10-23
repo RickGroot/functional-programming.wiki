@@ -73,41 +73,8 @@ Wat deze code logt in de console:
 [ 'mountain bike', ' hardlopen', ' zwemmen' ]
 [ 'programmeren', ' fifa', ' bier drinken' ]
 [ 'gamen', ' voetballen' ]
-[ 'gamen', 'muziek maken', 'lezen', 'schilderen' ]
-[ 'tekenen', ' series/ films kijken' ]
-[ 'programmeren', 'wielrennen', 'ontwerpen', 'crypto traden' ]
-[ 'voetballen', ' tekenen', '' ]
-[ 'youtube', ' twitch', ' video editten', ' bullet journalen', '' ]
-[ 'data vis' ]
-[ 'films', ' gamen', ' kickboksen' ]
-[ 'schrijven', ' zingen', ' gamen' ]
-[ 'tekenen', ' koken', ' gamen', ' longboarden' ]
-[ 'turnen', ' dansen' ]
-[ '' ]
-[ 'gamen', 'lezen', 'wandelen' ]
-[ 'lezen', ' netflix', ' hertog jan drinken' ]
-[ 'kitesurfen', ' windsurfen', ' basketbal', ' borrellen', ' gamen' ]
-[
-  'netflix kijken',
-  ' tennissen',
-  ' varen',
-  ' fotografie',
-  ' suppen',
-  ' lekker eten',
-  ' op vakantie gaan',
-  ' koken',
-  ''
-]
-[ 'muziek luisteren' ]
-[
-  'verven',
-  ' schrijven',
-  ' lezen',
-  ' gamen',
-  ' gewichtheffen',
-  ' vechtsport'
-]
-enzovoorts
+
+and many more
 ```
 
 # And what now
@@ -148,30 +115,8 @@ Deze code logt dit:
   [ 'gamen', 'muziek maken', 'lezen', 'schilderen' ],
   [ 'tekenen', ' series/ films kijken' ],
   [ 'programmeren', 'wielrennen', 'ontwerpen', 'crypto traden' ],
-  [ 'voetballen', ' tekenen', '' ],
-  [ 'youtube', ' twitch', ' video editten', ' bullet journalen', '' ],
-  [ 'data vis' ],
-  [ 'films', ' gamen', ' kickboksen' ],
-  [ 'schrijven', ' zingen', ' gamen' ],
-  [ 'tekenen', ' koken', ' gamen', ' longboarden' ],
-  [ 'turnen', ' dansen' ],
-  [ '' ],
-  [ 'gamen', 'lezen', 'wandelen' ],
-  [ 'lezen', ' netflix', ' hertog jan drinken' ],
-  [ 'kitesurfen', ' windsurfen', ' basketbal', ' borrellen', ' gamen' ],
-  [
-    'netflix kijken',
-    ' tennissen',
-    ' varen',
-    ' fotografie',
-    ' suppen',
-    ' lekker eten',
-    ' op vakantie gaan',
-    ' koken',
-    ''
-  ]
-]
-(en nog meer data maar dan wordt de pagina onoverzichtelijk)
+
+and many more
 ```
 Zoals je hierboven kan zien worden er dus arrays in de array gepusht, maar ik wil dit graag 1 array hebben.
 
