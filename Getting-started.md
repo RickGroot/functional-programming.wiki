@@ -17,8 +17,8 @@ Interessante datasets:
 Met mijn support group heb ik een mindmap gemaakt, zodat alle mogelijke onderwerpen bekend zijn. Hieruit kan ik een aantal onderzoeksvragen opstellen:
 * In welke parkeergarages kan je wel en niet parkeren met een hoge auto?
 * Welke gebieden hebben de meeste parkeerplaatsen?
-* Wat zijn de grootste parkeerplaatsen in Nederland?
-* Waar kan ik wanneer parkeren?
+* In wat voor gebieden liggen de grootste parkeerplaatsen in Nederland?
+* Waar kan ik de hele dag parkeren?
 * Hoe zit het met de parkeergelegenheid in het weekend buiten de stad?
 
 # Github and code start
