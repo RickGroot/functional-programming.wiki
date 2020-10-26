@@ -16,9 +16,9 @@ Interessante datasets:
 ## Possible topics
 Met mijn support group heb ik een mindmap gemaakt, zodat alle mogelijke onderwerpen bekend zijn. Hieruit kan ik een aantal onderzoeksvragen opstellen:
 * In welke parkeergarages kan je wel en niet parkeren met een hoge auto?
-* Welke gebieden hebben de meeste parkeerplaatsen?
+* Is het binnen de stad makkelijker om een oplaadpunt te vinden of buiten de stad?
 * In wat voor gebieden liggen de grootste parkeerplaatsen in Nederland?
-* Waar kan ik de hele dag parkeren?
+* Waar kan ik de hele dag parkeren buiten de stad?
 * Hoe zit het met de parkeergelegenheid in het weekend buiten de stad?
 
 # Github and code start
