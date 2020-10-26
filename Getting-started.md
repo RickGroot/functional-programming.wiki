@@ -13,6 +13,14 @@ Interessante datasets:
 * Open Data Parkeren: PARKING TOEGANG (openingstijden parkeergelegenheden)
 * Open Data Parkeren: SPECIFICATIES PARKEERGEBIED (max vehicle height)
 
+## Possible topics
+Met mijn support group heb ik een mindmap gemaakt, zodat alle mogelijke onderwerpen bekend zijn. Hieruit kan ik een aantal onderzoeksvragen opstellen:
+* In welke parkeergarages kan je wel en niet parkeren met een hoge auto?
+* Welke gebieden hebben de meeste parkeerplaatsen?
+* Wat zijn de grootste parkeerplaatsen in Nederland?
+* Waar kan ik wanneer parkeren?
+* Hoe zit het met de parkeergelegenheid in het weekend buiten de stad?
+
 # Github and code start
 Aan het begin van dit project heb ik mijn github repo gelinkt aan mijn eigen laptop, zodat ik bestanden kan editen en gebruik kan maken van git. Daarna heb ik NPM geïnstalleerd in die map zodat ik packages kan installeren en gebruiken. Vervolgens ben ik verder gegaan met onderzoek naar de API van de datasets
 
