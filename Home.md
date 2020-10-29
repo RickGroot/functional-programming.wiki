@@ -1,1 +1,31 @@
-Welcome to the functional_programming wiki!
+# Debrief 🖊️ 
+De Volkskrant is een nieuwskrant die iedere dag de nieuwste dingen communiceert aan de lezers. Ze proberen niemand over te halen met hun data, maar hun doel is alleen het informeren van mensen, gebaseerd op feiten. 
+De Volkskrant wil dat ik met behulp van RDW datasets een datavisualisatie in elkaar ga zetten, dat gaat over verkeer in Nederland. Aan mij de taak om een interessant onderwerp te vinden en er een boeiend verhaal bij ga vertellen, met de juiste data uit verschillende datasets.
+
+# Table of contents 📔 
+* [Home Page](https://github.com/Rickert41/functional-programming/wiki) 🏠 
+* [#1 Cleaning JSON](https://github.com/Rickert41/functional-programming/wiki/%231-Cleaning-JSON) 📚 
+* [#2 Getting API Data](https://github.com/Rickert41/functional-programming/wiki/%232-Getting-API-Data) 📥 
+* [#3 Combining datasets](https://github.com/Rickert41/functional-programming/wiki/%233-Combining-datasets) 📎 
+
+# Research topic 🔍 
+Where can or cannot be parked with a van in different parking garages in the Netherlands?
+
+## Sub-topics
+In which area's are more low parking garages?
+Are there many parking garages outside cities?
+
+# Required variables 🔖 
+* ID van parkeergarage
+* Locatie van parkeergarage
+* Aantal plaatsen en andere garage informatie, voor een betere visualisatie
+* Hoogte van parkeergarage
+* Data van auto types, zoals hoogte of type    
+
+Alle data komt van RDW datasets. Voor de locatie van parkeergarages gebruik ik [GEO Parkeer Garages](https://opendata.rdw.nl/Parkeren/GEO-Parkeer-Garages/t5pc-eb34), en voor aantal plaatsen en hoogte van een parkeergarage gebruik ik [Open Data Parkeren: SPECIFICATIES PARKEERGEBIED](https://opendata.rdw.nl/Parkeren/Open-Data-Parkeren-SPECIFICATIES-PARKEERGEBIED/b3us-f26s). De datasets voor de auto types zijn nog onbekend en moet ik nog onderzoek naar doen.
+
+## Expectations 💭 
+Ik denk dat zo goed als alle parkeergarages hoog genoeg zijn voor auto's. Of dat ook het geval is voor busjes & bestelbusjes weet ik niet, ik denk zelf dat er een paar garages zijn waarin je niet met een hoge bus kan parkeren.
+
+### Sub-topic expectations
+Ik denk dat er in de oudere steden in Nederland meer lage parkeergarages zijn, omdat er vroeger minder rekening werd gehouden met hoge auto's. Ook denk ik dat er niet veel parkeergarages buiten steden zijn, omdat er daar meer ruimte is voor normale parkeerplaatsen en er minder behoefte naar is.
