@@ -24,6 +24,9 @@ Are there many parking garages outside cities?
 
 Alle data komt van RDW datasets. Voor de locatie van parkeergarages gebruik ik [GEO Parkeer Garages](https://opendata.rdw.nl/Parkeren/GEO-Parkeer-Garages/t5pc-eb34), en voor aantal plaatsen en hoogte van een parkeergarage gebruik ik [Open Data Parkeren: SPECIFICATIES PARKEERGEBIED](https://opendata.rdw.nl/Parkeren/Open-Data-Parkeren-SPECIFICATIES-PARKEERGEBIED/b3us-f26s). De datasets voor de auto types zijn nog onbekend en moet ik nog onderzoek naar doen.
 
+## Empty variables ⚪ 
+Wanneer ik lege variabelen tegenkom ga ik deze voor het grootste gedeelte overslaan. Dit ga ik vooral doen als er bij een area ID iets ontbreekt, omdat je dan niet veel meer hebt aan de overgebleven data. Bij de maximumheight velden neem ik natuurlijk wel de velden met '0' mee, omdat deze niet te missen zijn, een parkeergarage zou natuurlijk geen maximum hoogte kunnen hebben.
+
 ## Expectations 💭 
 Ik denk dat zo goed als alle parkeergarages hoog genoeg zijn voor auto's. Of dat ook het geval is voor busjes & bestelbusjes weet ik niet, ik denk zelf dat er een paar garages zijn waarin je niet met een hoge bus kan parkeren.
 
