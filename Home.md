@@ -34,3 +34,11 @@ Ik denk dat zo goed als alle parkeergarages hoog genoeg zijn voor auto's. Of dat
 
 ### Sub-topic expectations
 Ik denk dat er in de oudere steden in Nederland meer lage parkeergarages zijn, omdat er vroeger minder rekening werd gehouden met hoge auto's. Ook denk ik dat er niet veel parkeergarages buiten steden zijn, omdat er daar meer ruimte is voor normale parkeerplaatsen en er minder behoefte naar is.
+
+# Sketches ✏️ 
+Dit is de sketch die ik ga proberen uit te werken.    
+![](https://github.com/Rickert41/functional-programming/blob/main/utils/sketch1.jpeg)
+
+Hier zijn nog 2 andere schetsen             | Schets hierboven is gebaseerd op deze schetsen 
+:-------------------------:|:-------------------------:
+![](https://github.com/Rickert41/functional-programming/blob/main/utils/sketch2.jpeg)  |  ![](https://github.com/Rickert41/functional-programming/blob/main/utils/sketch3.jpeg)
