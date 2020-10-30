@@ -7,6 +7,8 @@ De Volkskrant wil dat ik met behulp van RDW datasets een datavisualisatie in elk
 * [#1 Cleaning JSON](https://github.com/Rickert41/functional-programming/wiki/%231-Cleaning-JSON) 📚 
 * [#2 Getting API Data](https://github.com/Rickert41/functional-programming/wiki/%232-Getting-API-Data) 📥 
 * [#3 Combining datasets](https://github.com/Rickert41/functional-programming/wiki/%233-Combining-datasets) 📎 
+* [#4 Functional programming](https://github.com/Rickert41/functional-programming/wiki/%234-Functional-Programming) 📊 
+* [#XXX Sources](https://github.com/Rickert41/functional-programming/wiki/%23XXX-Sources) 📘 
 
 # Research topic 🔍 
 Where can or cannot be parked with a van in different parking garages in the Netherlands?
