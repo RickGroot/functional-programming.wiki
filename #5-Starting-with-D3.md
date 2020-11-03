@@ -1,0 +1,2 @@
+# D3 Intro 🛠️ 
+D3 is een tool die ik ga gebruiken om een visualisatie te maken. Met D3 zijn er heel veel mogelijkheden, je kan een barchart maken met deze tool, maar ook maps en grote complexe visualisaties.
