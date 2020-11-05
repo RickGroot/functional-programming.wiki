@@ -11,7 +11,7 @@ De Volkskrant wil dat ik met behulp van RDW datasets een datavisualisatie in elk
 * [#XXX Sources](https://github.com/Rickert41/functional-programming/wiki/%23XXX-Sources) 📘 
 
 # Research topic 🔍 
-Where can or cannot be parked with a van in different parking garages in the Netherlands?
+Are parking garages in The Netherlands high enough for people on vacation.
 
 ## Sub-topics
 In which area's are more low parking garages?
@@ -30,7 +30,7 @@ Alle data komt van RDW datasets. Voor de locatie van parkeergarages gebruik ik [
 Wanneer ik lege variabelen tegenkom ga ik deze voor het grootste gedeelte overslaan. Dit ga ik vooral doen als er bij een area ID iets ontbreekt, omdat je dan niet veel meer hebt aan de overgebleven data. Bij de maximumheight velden neem ik natuurlijk wel de velden met '0' mee, omdat deze niet te missen zijn, een parkeergarage zou natuurlijk geen maximum hoogte kunnen hebben.
 
 ## Expectations 💭 
-Ik denk dat zo goed als alle parkeergarages hoog genoeg zijn voor auto's. Of dat ook het geval is voor busjes & bestelbusjes weet ik niet, ik denk zelf dat er een paar garages zijn waarin je niet met een hoge bus kan parkeren.
+Ik denk dat zo goed als alle parkeergarages hoog genoeg zijn voor auto's. Of dat ook het geval is voor vakantiegangers weet ik niet. Vaak hebben mensen dan een dakkoffer op de auto, of rijden grote stukken met een reisbus/camper. Ik ben bang dat deze voertuigen in veel parkeergarages niet zullen passen.
 
 ### Sub-topic expectations
 Ik denk dat er in de oudere steden in Nederland meer lage parkeergarages zijn, omdat er vroeger minder rekening werd gehouden met hoge auto's. Ook denk ik dat er niet veel parkeergarages buiten steden zijn, omdat er daar meer ruimte is voor normale parkeerplaatsen en er minder behoefte naar is.
