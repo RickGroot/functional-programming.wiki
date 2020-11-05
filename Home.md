@@ -37,8 +37,8 @@ Ik denk dat er in de oudere steden in Nederland meer lage parkeergarages zijn, o
 
 # Sketches ✏️ 
 Dit is de sketch die ik ga proberen uit te werken.    
-![](https://github.com/Rickert41/functional-programming/blob/main/utils/sketch1.jpeg)
+![](https://github.com/Rickert41/frontend-data/blob/main/utils/sketch4.jpeg)
 
-Hier zijn nog 2 andere schetsen             | Schets hierboven is gebaseerd op deze schetsen 
-:-------------------------:|:-------------------------:
-![](https://github.com/Rickert41/functional-programming/blob/main/utils/sketch2.jpeg)  |  ![](https://github.com/Rickert41/functional-programming/blob/main/utils/sketch3.jpeg)
+Hier zijn nog 2 andere schetsen             | Schets hierboven is gebaseerd op deze schetsen |  .
+:-------------------------:|:-------------------------:|:-------------------------:
+![](https://github.com/Rickert41/functional-programming/blob/main/utils/sketch2.jpeg)  |  ![](https://github.com/Rickert41/functional-programming/blob/main/utils/sketch3.jpeg)  |  ![](https://github.com/Rickert41/functional-programming/blob/main/utils/sketch1.jpeg)
