@@ -8,6 +8,8 @@ De Volkskrant wil dat ik met behulp van RDW datasets een datavisualisatie in elk
 * [#2 Getting API Data](https://github.com/Rickert41/functional-programming/wiki/%232-Getting-API-Data) 📥 
 * [#3 Combining datasets](https://github.com/Rickert41/functional-programming/wiki/%233-Combining-datasets) 📎 
 * [#4 Functional programming](https://github.com/Rickert41/functional-programming/wiki/%234-Functional-Programming) 📊 
+* [#5 Starting with D3 🛠️](https://github.com/Rickert41/functional-programming/wiki/%235-Starting-with-D3)
+* [#6 Creating a bubble map 🗺️ ](https://github.com/Rickert41/functional-programming/wiki/%236-Creating-a-bubble-map)
 * [#XXX Sources](https://github.com/Rickert41/functional-programming/wiki/%23XXX-Sources) 📘 
 
 # Research topic 🔍 
