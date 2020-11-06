@@ -38,6 +38,12 @@ Ik denk dat er in de oudere steden in Nederland meer lage parkeergarages zijn, o
 Dit is de sketch die ik ga proberen uit te werken.    
 ![](https://github.com/Rickert41/frontend-data/blob/main/utils/sketch4.jpeg)
 
-Hier zijn nog 2 andere schetsen             | Schets hierboven is gebaseerd op deze schetsen |  .
+Hier zijn nog wat andere schetsen             | Schets hierboven is gebaseerd op deze schetsen |  .
 :-------------------------:|:-------------------------:|:-------------------------:
 ![](https://github.com/Rickert41/functional-programming/blob/main/utils/sketch2.jpeg)  |  ![](https://github.com/Rickert41/functional-programming/blob/main/utils/sketch3.jpeg)  |  ![](https://github.com/Rickert41/functional-programming/blob/main/utils/sketch1.jpeg)
+
+# Feedback from Volkskrant 👔 
+mijn concept van de interactieve map heb ik gepresenteerd aan Xander van de Volkskrant. Hierbij heb ik uitgelegd wat mijn concept is, en hoe ik dit van plan ben te visualiseren. Hierbij heb ik goede feedback gekregen. De belangrijkste feedback staat hieronder:
+* Goede onderzoeksvraag, doordat hij zo specifiek is kun je makkelijk to the point komen en dingen visualiseren.
+* Map ziet er leuk uit, alleen begin met iets anders.
+* De map is wel een leuke visualisatie om op het eind te laten zien.
