@@ -49,3 +49,81 @@ function calculateRadius(capacity) { //function that calculates the radius of a 
 ```
 
 Door dit te doen heb ik nu een map, met daarop bubbels op de locaties van parkeergarages. De map is tot nu toe nog statisch en er zit dus nog niks in qua interactie. Ook wordt er in de code niet vaak .attr aangeroepen. Dit komt omdat ik alle styling doe in mijn CSS bestand, om zo de code wat cleaner te houden.
+
+# Some interactivity 🎮 
+Vervolgens ben ik wat interacties gaan toevoegen aan mijn map. Ik ga hierbij hovers toevoegen, scrollen om te zoomen, en een slider die de kleuren van de bubbels aan passen. Als eerst ben ik begonnen met de hovers toevoegen, omdat dit mij een moeilijk onderwerp lijkt. 
+
+## Hovers on bubbles
+Ik heb een map met daarop bubbels, en die wil ik interactief maken door middel van een simpele hover. Wanneer ik over een bubbel heen hover wil ik dat de naam van de parkeergarage naar voren komt. Later kan ik daar misschien nog meer informatie aan toevoegen. Om dit voor elkaar te krijgen moet ik gebuik maken van het .on attribuut, en deze toevoegen aan mijn code op de blek waar de bubbels worden gemaakt.
+```javascript
+mapSVG.selectAll('circle')
+        .data(object)
+        .enter().append('circle')
+        .attr('cx', d => {
+            return mapProjection(d.location)[0];
+        }) //adds location from data object
+        .attr("cy", d => {
+            return mapProjection(d.location)[1];
+        })
+        .attr("r", d => {
+            return calculateRadius(d.capacity);
+        }) //calls function to calculate radius
+        .on("mouseover", mouseOver)     //calls function when hovering
+        .on("mouseout", mouseOut)       //calls function when not hovering
+```
+Door deze code wordt de functie mouseOver() uitgevoerd wanneer je pointer over een bubbel heen gaat. Als je vervolgens weer van de bubbel afgaat wordt de functie mouseOut() uitgevoerd, want anders blijft alles staan in de hover state. Dit moet je handmatig weer terugzetten. Hieronder staat de code die ik heb gebruikt voor mijn functies:
+```javascript
+function mouseOver(event, d) { //add interactivity
+
+    d3.select(this).transition() //set transition for circle
+        .duration('50')
+        .attr('opacity', .6);
+
+    tooltip.transition() //set transition for tooltip
+        .duration('50')
+        .style('opacity', 1)
+
+    tooltip.html(d.areaDesc); //text of the tooltip
+
+    tooltip.style('left', (event.pageX) + 'px') //position of the tooltip
+        .style('top', (event.pageY + 10) + 'px')
+        .attr('class', 'focus');
+}
+
+function mouseOut() { //sets hover back when not hovering
+
+    d3.select(this).transition() //put circle back when not hovering
+        .duration('50')
+        .attr('opacity', '1');
+
+    tooltip.transition() //hides tooltips
+        .duration('50')
+        .style("opacity", 0);
+}
+```
+In deze code is nog wat ruimte voor verbetering. Ik heb namelijk nu veel dingen aangepast door middel van CSS in mijn javascript code. Dit kan ik aanpassen door classes aan te passen, in plaatst van de CSS in mijn code te zetten. Ik heb het voor nu op deze manier gedaan zodat ik zeker weet dat het werkt, en ga dit later nog proberen aan te passen.
+De tooltip die hierboven wordt aangeroepen heb ik eerder in mijn code gedefinieerd, en het is een divdie ik aanstuur door middel van d3. Deze div staat niet in mijn svg, maar wordt wel aangeroepen vanuit de hover. Vervolgens wordt de div dan op de juiste plek gezet zodat het dichtbij je muis is. Hier is de code die ik heb geschreven voor mijn tooltip:
+```javascript
+let tooltip = d3.select('body')
+    .append('div')
+    .attr('class', 'unfocus')
+```
+Bij de tooltip zelf ben ik al wel even gaan experimenteren met classes toevoegen, maar hier ga ik later nog wat verder naar kijken.
+
+## Zooming
+Ook wil ik dat er kan worden ingezoomd op mijn map. Hiervoor heeft d3 al een heel makkelijke functie die ik snel kan toepassen op mijn code. Hierdoor hoef ik zelf minder complexe code te schrijven. De zoom functie roep ik aan wanneer mijn map wordt ingeladen en ziet er zo uit:
+```javascript
+mapSVG.call(d3.zoom()
+        .scaleExtent([1, 4])    //maximum zooming levels
+        .translateExtent([      //maximum panning levels
+            [-200, -200],
+            [1000, 800]
+        ])
+        .on('zoom', onZoom));   //calls function onZoom
+```
+Door deze code wordt de functie onZoom aangeroepen. Deze bevat een klein beetje code waardoor het zoomen mogelijk is. D3 doet dit door middel van een transform, en veranderd dus constant de CSS van de map waardoor zoomen en pannen mogelijk wordt gemaakt. 
+```javascript
+function onZoom(event, d) {
+    mapSVG.attr('transform', event.transform);
+}
+```
