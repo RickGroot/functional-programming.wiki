@@ -86,4 +86,43 @@ function mergeValues(data) {
         }))
 }
 ```
-Nu heb ik mijn goede data binnen de functie, en moet ik dit alleen nog in mijn visualisatie zien te krijgen. 
+Nu heb ik mijn goede data binnen de functie, en moet ik dit alleen nog in mijn visualisatie zien te krijgen. In mijn code heb ik eerst een paar variabelen aangemaakt die de width, height en margin bevatten. Hier maak ik geruik van om de barchart dynamischer mee te maken, en dus meer flexibel. Eerst voeg ik de X en Y as toe aan mijn barchart functie, dit doe ik onderaan de functie.
+```javascript
+    //add the x Axis
+    barSVG.append("g")
+        .attr("transform", "translate(0," + height + ")")
+        .call(d3.axisBottom(x));
+
+    //add the y Axis
+    barSVG.append("g")
+        .call(d3.axisLeft(y));
+```
+Vervolgens zet ik een range voor de data die ik in de visualisatie ga stoppen, op basis van de maximale waarden van mijn data.
+```javascript
+    //scale the range of the data in the domains
+    x.domain(barData.map(function (d) {
+        return d.name;
+    }));
+    y.domain([0, d3.max(barData, function (d) {
+        return d.amount;
+    })]);
+```
+En tot slot laadt ik al mijn data in de svg die ik al in mijn HTML bestand heb staan.
+```javascript
+    //append the rectangles for the bar chart
+    barSVG.selectAll(".bar")
+        .data(barData)
+        .enter().append("rect")
+        .attr("class", "bar")
+        .attr("x", function (d) {
+            return x(d.name);
+        })
+        .attr("width", x.bandwidth())
+        .attr("y", function (d) {
+            return y(d.amount);
+        })
+        .attr("height", function (d) {
+            return height - y(d.amount);
+        });
+```
+Nu staat er een simpele barchart op de pagina. Het enige wat ik nu nog zou kunnen doen is de CSS scheiden van de javascript, omdat het niet handig is om deze door elkaar heen te gebruiken.
