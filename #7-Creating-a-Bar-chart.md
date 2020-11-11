@@ -45,14 +45,45 @@ console.log(d3.count(heights))    //logt een array met daarin alle hoogtes
 ```
 Door deze code houd ik dus een schone array over met alle hoogtes. Nu moet ik de waardes nog met elkaar vergelijken en samenvoegen tot 1 object, zodat het bruikbaar wordt in mijn visualisatie. Dit heb ik op verschillende manieren geprobeerd.
 
-Met een .count:
+### Met een .count:
 ```javascript
 console.log(d3.count(heights))
 //logs 308, because there are 308 values in the array
 ```
-Met een .rollup:
+### Met een .rollup:
 ```javascript
 console.log(d3.rollup(heights, g => g.reduce((p, v) => (p.value += v.value, p), {...g[0], value: 0}), d => d))
 //logs object with amount of double values
 ```
 Voor de rollup code heb ik wel een voorbeeld gebruikt, die is [hier](https://observablehq.com/@d3/merging-duplicate-values) te vinden. Deze manier werkt tot nu toe het best, dus ik ga hiermee verder werken.
+
+## .rollup code
+Ik heb aan mijn rollup een aantal dingen omgegooid, omdat ik niet de juiste dingen terugkreeg. In plaats van direct een .rollup te gebruiken heb ik nu eerst een .groups en .map toegevoegd, zodat ik de data zo kan manipuleren dat het exact zo wordt als ik het wil. Vervolgens heb ik in de .map names en values toegevoegd. De name is de lengte, en de value hoe vaak deze voorkomt door middel van een simpele .length na een .rollup functie.
+```javascript
+console.log(d3.groups(heights, d => d).map(([name, group]) => ({name, value: d3.rollup(group, d => d).length})))
+//logs (13) [{…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}]
+//        0: {name: "210", value: 65}
+//        1: {name: "205", value: 16}
+//        2: {name: "190", value: 75}
+//etc.
+```
+Nu kan ik deze data gaan invoeren op de Y-as, maar ook op de X-as. Op dit moment heb ik namelijk een heel clean object, waarin de namen en waardes staan. Nu zou ik dus van deze data de "name" op de X-as kunnen gaan zetten, en de "value" op de Y-as.
+
+## New X&Y
+Om deze nieuwe data in mijn visualisatie te krijgen heb ik mijn bestaande code wat herschreven. De code van de barchart zelf is gebaseerd op [dit voorbeeld](https://bl.ocks.org/d3noob/d805555ee892425cc582dcb245d4fc59). Als eerste heb ik ervoor gezorgd dat mijn data op de juiste manier in mijn functie komt. Dit heb ik op de volgende manier gedaan:
+```javascript
+function barchart(data) {
+    let heights = filterData(data, 'maximumVehicleHeight');
+    let barData = mergeValues(heights);
+    console.log(barData)    //logs the clean data
+}
+
+function mergeValues(data) {
+    return d3.groups(data, d => d)
+        .map(([name, group]) => ({
+            name,
+            amount: d3.rollup(group, d => d).length
+        }))
+}
+```
+Nu heb ik mijn goede data binnen de functie, en moet ik dit alleen nog in mijn visualisatie zien te krijgen. 
