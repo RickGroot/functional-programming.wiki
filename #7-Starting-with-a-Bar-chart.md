@@ -1,1 +1,58 @@
 # Bar chart visualisation
+Uit mijn feedback van de Volkskrant was naar voren gekomen dat ik misschien ook kan beginnen met een andere visualisatie, en later de map kan laten zien. Hierdoor heb ik besloten om een simpele bar chart te maken, die de hoogtes van parkeergarages makkelijk in beeld brengt. Hiervoor heb ik een aantal dingen nodig.
+* Data van parkeergarage hoogtes
+* Hoeveel keer een hoogte voorkomt
+* De bar chart
+
+## X-as
+De data van de hoogte van alle parkeergarages ga ik gebruiken om op de X-as van mijn visualisatie te zetten. Dus op de X-as zijn straks waardes te zien van de meest voorkomende doorrij hoogtes. Deze data heb ik al verzameld en gebruik ik ook bij mijn map, dus dit is makkelijk aan te roepen.
+```javascript
+//gets called when the data is collected
+function barchart(data) {
+
+    x.domain(data.map(function (d) {
+        return d.maximumVehicleHeight;
+    }));
+
+    barSVG.append("g")
+        .attr("transform", "translate(0," + height + ")")
+        .call(d3.axisBottom(x));
+}
+```
+Deze code gebruik ik om de data te verkrijgen en appenden. Vervolgens kan ik dit met het volgende stuk code toevoegen aan mijn svg:
+```javascript
+//append the rectangles for the bar chart
+    barSVG.selectAll(".bar")
+        .data(data)
+        .enter().append("rect")
+        .attr("class", "bar")
+        .attr("x", function (d) {
+            return x(d.maximumVehicleHeight);
+        })
+        .attr("width", x.bandwidth())
+```
+Deze code staat in dezelfde functie barchart(). Nu hoef ik alleen nog maar de Y-as te krijgen, wat iets moeilijker is als de X-as aangezien ik de data daarvoor nog moet aanpassen.
+
+## Y-as
+Op de Y-as wil ik graag de aantallen plaatsen van de hoogtes, dus bijvoorbeeld van 2.10 meter zijn er 22 parkeergarages. Hiervoor moet ik eerst alle gelijke hoogtes gaan tellen en in een bruikbaar object plaatsen. Eerst heb ik hiervoor mijn data opgeschoond met de functie filterData(). Deze heb ik al eerder in mijn project aangemaakt, en kan ik nu makkelijk hergebruiken omdat het functioneel is geschreven.
+```javascript
+function filterData(dataArray, key) {
+    return dataArray.map(item => item[key]); //filters column data from array
+}
+
+let heights = filterData(data, 'maximumVehicleHeight');
+console.log(d3.count(heights))    //logt een array met daarin alle hoogtes
+```
+Door deze code houd ik dus een schone array over met alle hoogtes. Nu moet ik de waardes nog met elkaar vergelijken en samenvoegen tot 1 object, zodat het bruikbaar wordt in mijn visualisatie. Dit heb ik op verschillende manieren geprobeerd.
+
+Met een .count:
+```javascript
+console.log(d3.count(heights))
+//logs 308, because there are 308 values in the array
+```
+Met een .rollup:
+```javascript
+console.log(d3.rollup(heights, g => g.reduce((p, v) => (p.value += v.value, p), {...g[0], value: 0}), d => d))
+//logs object with amount of double values
+```
+Voor de rollup code heb ik wel een voorbeeld gebruikt, die is [hier](https://observablehq.com/@d3/merging-duplicate-values) te vinden. Deze manier werkt tot nu toe het best, dus ik ga hiermee verder werken.
