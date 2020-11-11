@@ -136,3 +136,4 @@ let margin = {
 let width = parseInt(getComputedStyle(document.querySelector('#bar')).width) - margin.left - margin.right;
 let height = parseInt(getComputedStyle(document.querySelector('#bar')).height) - margin.top - margin.bottom;
 ``` 
+Kleuren heb ik ook met CSS gedefinieerd, hetzelfde als de hovers. In de CSS heb ik gewoon een :hover toegepast waardoor de kleur veranderd wanneer er wordt gehoverd. Ik heb wel een tooltip toegepast via javascript, op dezelfde manier als bij mijn map.
