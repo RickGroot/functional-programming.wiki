@@ -1,4 +1,4 @@
-# Bar chart visualisation
+# Bar chart visualisation 📊 
 Uit mijn feedback van de Volkskrant was naar voren gekomen dat ik misschien ook kan beginnen met een andere visualisatie, en later de map kan laten zien. Hierdoor heb ik besloten om een simpele bar chart te maken, die de hoogtes van parkeergarages makkelijk in beeld brengt. Hiervoor heb ik een aantal dingen nodig.
 * Data van parkeergarage hoogtes
 * Hoeveel keer een hoogte voorkomt
@@ -125,4 +125,14 @@ En tot slot laadt ik al mijn data in de svg die ik al in mijn HTML bestand heb s
             return height - y(d.amount);
         });
 ```
-Nu staat er een simpele barchart op de pagina. Het enige wat ik nu nog zou kunnen doen is de CSS scheiden van de javascript, omdat het niet handig is om deze door elkaar heen te gebruiken.
+Nu staat er een simpele barchart op de pagina. Het enige wat ik nu nog zou kunnen doen is de CSS scheiden van de javascript, omdat het niet handig is om deze door elkaar heen te gebruiken. Ik heb hiervoor de width en de height uit mijn CSS gepakt, waardoor bij elke refresh de chart nu op de goede plek van het scherm staat.
+```javascript
+let margin = {
+        top: 20,
+        right: 20,
+        bottom: 30,
+        left: 40
+    };
+let width = parseInt(getComputedStyle(document.querySelector('#bar')).width) - margin.left - margin.right;
+let height = parseInt(getComputedStyle(document.querySelector('#bar')).height) - margin.top - margin.bottom;
+``` 
